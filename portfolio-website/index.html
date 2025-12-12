@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titus Simiyu | ICT Trainer & Professional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; 
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        #about-hero-bg {
+            background-image: url('images.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -10; 
+            opacity: 0.3; 
+        }
+        #about-hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.05); 
+            z-index: -9; 
+        }
+        .project-image-container {
+            height: 200px;
+            overflow: hidden;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+        .project-placeholder-icon {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+        .project-card:hover .project-placeholder-icon {
+            opacity: 1;
+        }
+
+        /* Print Styles for CV */
+        @media print {
+            body * { visibility: hidden; }
+            #resume-print-area, #resume-print-area * { visibility: visible; }
+            #resume-print-area { 
+                position: absolute; 
+                left: 0; 
+                top: 0; 
+                width: 100%; 
+                margin: 0;
+                padding: 20px;
+                background: white;
+                color: black;
+                /* Ensure all content fits on A4 */
+                page-break-after: always;
+            }
+            nav, #about, #skills, #projects, #contact, #experience-web { display: none; }
+        }
+        
+        /* Hide resume on screen */
+        #resume-print-area { display: none; }
+        
+        @media print {
+            #resume-print-area { display: block; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-white/70 backdrop-blur-sm transition-opacity duration-300">
+        <div class="flex flex-col items-center p-6 rounded-lg bg-white shadow-xl">
+            <svg class="animate-spin h-8 w-8 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+            </svg>
+            <p class="mt-4 text-sm font-medium text-slate-700">Loading portfolio...</p>
+        </div>
+    </div>
+
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 glass-card border-b border-slate-200/50 print:hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 font-bold text-xl tracking-tight text-slate-900">
+                    TS<span class="text-blue-600">.</span>
+                </div>
+                <div class="hidden md:flex space-x-8 font-medium text-sm text-slate-600">
+                    <a href="#about" class="hover:text-blue-600 transition-colors">About</a>
+                    <a href="#skills" class="hover:text-blue-600 transition-colors">Skills</a>
+                    <a href="#experience-web" class="hover:text-blue-600 transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-blue-600 transition-colors">Projects</a>
+                    <a href="#contact" class="hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden text-slate-600">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="about" class="pt-32 pb-20 md:pt-40 md:pb-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 print:hidden relative">
+        <div id="about-hero-bg"></div>
+        <div id="about-hero-overlay"></div>
+        
+        <div class="flex flex-col md:flex-row items-center gap-12 relative z-10">
+            <div class="flex-1 space-y-6 text-center md:text-left">
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-50 text-blue-600 text-sm font-medium border border-blue-100">
+                    <span class="flex h-2 w-2 rounded-full bg-blue-600 mr-2"></span>
+                    ICT Trainer & Professional
+                </div>
+                <h1 class="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight leading-tight">
+                    Hi, I'm <span class="text-blue-600">Titus Simiyu</span>.<br>
+                    I build and teach digital solutions.
+                </h1>
+                <p class="text-lg text-blue-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                    A highly dedicated IT professional and trainer, skilled in Next.js, AI/ML, and Mobile development (Flutter/Kotlin). I focus on technical support, practical competence, and driving curriculum innovation.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                    <a href="#contact" class="px-8 py-3.5 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Get in Touch
+                    </a>
+                    <button onclick="window.print()" class="px-8 py-3.5 rounded-lg bg-white text-slate-700 font-semibold border border-slate-200 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download" class="w-4 h-4"></i> Download / Print CV
+                    </button>
+                </div>
+            </div>
+            <!-- Decorative Abstract Visual -->
+            <div class="hidden md:block w-1/2 relative">
+                <div class="absolute top-0 right-0 -z-10 w-72 h-72 bg-blue-400/30 rounded-full blur-3xl"></div>
+                <div class="absolute bottom-0 left-10 -z-10 w-72 h-72 bg-purple-400/30 rounded-full blur-3xl"></div>
+                
+                <!-- Profile Picture Container (Placeholder) -->
+                <div class="relative mx-auto w-80 h-80">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-full blur-lg opacity-40"></div>
+                    <!-- Placeholder for LinkedIn Image -->
+                    <img 
+                        src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" 
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x400/CCCCCC/333333?text=Profile+Image';"
+                        alt="Titus Simiyu" 
+                        class="relative w-full h-full object-cover rounded-full border-4 border-white shadow-2xl"
+                    >
+                    <!-- Floating Badge -->
+                    <div class="absolute bottom-6 right-0 bg-white/90 backdrop-blur-sm px-4 py-2 rounded-full shadow-lg border border-slate-100 flex items-center gap-2">
+                         <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                         <span class="text-sm font-semibold text-slate-700">Available for Attachment</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 border-y border-slate-100 bg-white print:hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Core Competencies</h2>
+                <p class="mt-4 text-slate-600">Instructional skills, AI training, Full-Stack frameworks, and systems management.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Instructional & AI -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-blue-600 mb-6">
+                        <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Instructional & AI</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed">Proven ability to tutor, design practical lab sessions, and train in AI/ML fundamentals.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Curriculum Dev</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">AI/ML Fundamentals</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Pedagogical Skills</span>
+                    </div>
+                </div>
+
+                <!-- Web & Mobile Development -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-purple-600 mb-6">
+                        <i data-lucide="smartphone" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">Programming & Full-Stack</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed">Proficient in OOP, SDLC, Next.js, and multi-platform mobile development.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Next.js</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Flutter/Kotlin</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Java/C/C++</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">PHP/JS</span>
+                    </div>
+                </div>
+
+                <!-- Backend & Systems -->
+                <div class="glass-card p-6 rounded-2xl hover:shadow-xl transition-shadow">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center text-emerald-600 mb-6">
+                        <i data-lucide="server" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-900 mb-3">System Admin & DB</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed">Experience in managing systems, troubleshooting, networking, and SQL database integrity.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">System Admin (Win/Linux)</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">SQL/RBAC</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Networking/AD</span>
+                        <span class="px-3 py-1 bg-white border border-slate-200 rounded-full text-xs font-medium text-slate-600">Troubleshooting</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Education Section (Web View) -->
+    <section id="experience-web" class="py-20 bg-slate-50 print:hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">Experience & Education</h2>
+                <p class="mt-4 text-slate-600">Academic background and professional history</p>
+            </div>
+            
+            <div class="relative border-l-2 border-slate-200 ml-3 md:ml-6 space-y-12">
+                
+                <!-- Experience Item: Computer Studies Tutor -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-0 w-5 h-5 rounded-full bg-blue-600 border-4 border-white shadow-sm"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Computer Studies Tutor</h3>
+                        <span class="text-sm font-medium text-blue-600 bg-blue-50 px-3 py-1 rounded-full w-fit mt-1 sm:mt-0">Aug 2024 - Oct 2025 (1 Year)</span>
+                    </div>
+                    <div class="text-slate-500 text-sm font-medium mb-4">Dr. David Lewis Heritage School</div>
+                    <ul class="text-slate-600 text-sm space-y-2 list-disc pl-5">
+                        <li>Provided direct technical support and training to students and staff on operating systems and software usage.</li>
+                        <li>Managed classroom computer systems, performing basic troubleshooting and ensuring compliance with usage policies.</li>
+                        <li>Developed and documented clear, easy-to-follow computer usage guidelines for students.</li>
+                    </ul>
+                </div>
+
+                <!-- Education Item 1 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-0 w-5 h-5 rounded-full bg-slate-300 border-4 border-white shadow-sm"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Bachelor of Science in Information Technology</h3>
+                        <span class="text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-0">2024 - Present (Part-time)</span>
+                    </div>
+                    <div class="text-slate-500 text-sm font-medium mb-4">KCA University</div>
+                </div>
+
+                <!-- Education Item 2 -->
+                <div class="relative pl-8 md:pl-12">
+                    <div class="absolute -left-[9px] top-0 w-5 h-5 rounded-full bg-slate-300 border-4 border-white shadow-sm"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+                        <h3 class="text-lg font-bold text-slate-900">Diploma in Information Technology</h3>
+                        <span class="text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full w-fit mt-1 sm:mt-0">2021 - 2024</span>
+                    </div>
+                    <div class="text-slate-500 text-sm font-medium mb-4">Murang'a University of Technology</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 border-t border-slate-100 bg-white max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 print:hidden">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900">Relevant Technical Projects</h2>
+                <p class="mt-2 text-slate-600">Systems demonstrating proficiency in full-stack development, security, and geolocation.</p>
+            </div>
+            <a href="https://github.com/codestatr/titus-simiyu" target="_blank" class="hidden md:flex items-center gap-2 text-blue-600 font-medium hover:text-blue-700">
+                View Github <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- STATIC PROJECT 1: Fleet Management Application (NEW) -->
+            <div class="project-card group glass-card rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                <div class="project-image-container rounded-t-2xl">
+                    <i data-lucide="map-pin" class="w-12 h-12 text-blue-400 project-placeholder-icon"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-slate-900">Fleet Management Application</h3>
+                        <span class="bg-blue-50 text-blue-700 text-xs font-medium px-2 py-1 rounded">Geolocation/Web</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">Designed and built a full-stack system integrating real-time geolocation (LBS APIs) for asset tracking and logistical management.</p>
+                    <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-500 border-t pt-4">
+                        <span class="flex items-center gap-1"><i data-lucide="code-2" class="w-3 h-3"></i> Next.js</span>
+                        <span class="flex items-center gap-1"><i data-lucide="map" class="w-3 h-3"></i> LBS APIs</span>
+                        <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3"></i> PostgreSQL</span>
+                        <a href="https://github.com/codestatr/titus-simiyu" target="_blank" class="flex items-center gap-1 text-blue-600 hover:text-blue-700">
+                            View Code <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATIC PROJECT 2: School Management System -->
+            <div class="project-card group glass-card rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                <div class="project-image-container rounded-t-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1543286386-2e659306eb5a?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                        alt="Screenshot of School Management System"
+                        class="project-image"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x200/10B981/FFFFFF?text=School+System+Image';"
+                    >
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-slate-900">School Management System</h3>
+                        <span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">System/Security</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">Implemented a robust Role-Based Access Control (RBAC) system using PHP/SQL to enforce the Principle of Least Privilege.</p>
+                    <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-500 border-t pt-4">
+                        <span class="flex items-center gap-1"><i data-lucide="code-2" class="w-3 h-3"></i> PHP</span>
+                        <span class="flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> RBAC</span>
+                        <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3"></i> MySQL</span>
+                        <a href="https://github.com/codestatr/titus-simiyu" target="_blank" class="flex items-center gap-1 text-blue-600 hover:text-blue-700">
+                            View Code <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STATIC PROJECT 3: Restaurant and Accommodation Website -->
+            <div class="project-card group glass-card rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                <div class="project-image-container rounded-t-2xl">
+                    <img 
+                        src="https://images.unsplash.com/photo-1544377193-33e381014cc6?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
+                        alt="Screenshot of Restaurant Management System"
+                        class="project-image"
+                        onerror="this.onerror=null;this.src='https://placehold.co/400x200/4F46E5/FFFFFF?text=Restaurant+System+Image';"
+                    >
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-slate-900">Restaurant & Booking Website</h3>
+                        <span class="bg-purple-50 text-purple-700 text-xs font-medium px-2 py-1 rounded">Web/E-commerce</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">Managed secure user authentication and implemented input sanitization to mitigate common web security vulnerabilities (e.g., SQL Injection).</p>
+                    <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-500 border-t pt-4">
+                        <span class="flex items-center gap-1"><i data-lucide="code-2" class="w-3 h-3"></i> PHP</span>
+                        <span class="flex items-center gap-1"><i data-lucide="code-2" class="w-3 h-3"></i> HTML/CSS</span>
+                        <span class="flex items-center gap-1"><i data-lucide="database" class="w-3 h-3"></i> SQL</span>
+                        <a href="https://github.com/codestatr/titus-simiyu" target="_blank" class="flex items-center gap-1 text-blue-600 hover:text-blue-700">
+                            View Live <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STATIC PROJECT 4: Placeholder for future or combined project -->
+             <div class="project-card group glass-card rounded-2xl overflow-hidden hover:shadow-xl transition-all duration-300">
+                <div class="project-image-container rounded-t-2xl">
+                    <i data-lucide="network" class="w-12 h-12 text-red-400 project-placeholder-icon"></i>
+                </div>
+                <div class="p-6">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-lg text-slate-900">General IT Support & Systems</h3>
+                        <span class="bg-red-50 text-red-700 text-xs font-medium px-2 py-1 rounded">IT/Support</span>
+                    </div>
+                    <p class="text-slate-600 text-sm mb-4">Expertise in System Administration, Troubleshooting (Windows/Linux), Active Directory concepts, and network management.</p>
+                    <div class="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-500 border-t pt-4">
+                        <span class="flex items-center gap-1"><i data-lucide="monitor" class="w-3 h-3"></i> Windows/Linux</span>
+                        <span class="flex items-center gap-1"><i data-lucide="settings" class="w-3 h-3"></i> AD/Networking</span>
+                        <span class="flex items-center gap-1"><i data-lucide="cpu" class="w-3 h-3"></i> Troubleshooting</span>
+                        <a href="https://www.linkedin.com/in/tito-santana-codestar-a29758280/" target="_blank" class="flex items-center gap-1 text-blue-600 hover:text-blue-700">
+                            View Profile <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-slate-900 text-white print:hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-6">Let's Work Together</h2>
+            <p class="text-slate-400 mb-12 max-w-xl mx-auto">
+                Eager to leverage advanced technical proficiency in AI/ML, Next.js, and Geolocation Systems to drive innovation in the ICT field.
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-6 md:gap-12 mb-12">
+                <div class="flex items-center justify-center gap-3 bg-slate-800/50 px-6 py-4 rounded-lg border border-slate-700">
+                    <div class="p-2 bg-blue-600 rounded-full">
+                        <i data-lucide="phone" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Call Me</div>
+                        <div class="font-semibold">0710635688 / 0759883027</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 bg-slate-800/50 px-6 py-4 rounded-lg border border-slate-700">
+                    <div class="p-2 bg-blue-600 rounded-full">
+                        <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Email Me</div>
+                        <a href="mailto:titusgnabrysimiyu@gmail.com" class="font-semibold hover:text-blue-400 transition-colors">titusgnabrysimiyu@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-3 bg-slate-800/50 px-6 py-4 rounded-lg border border-slate-700">
+                    <div class="p-2 bg-blue-600 rounded-full">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-xs text-slate-400 uppercase tracking-wider">Location</div>
+                        <div class="font-semibold">P.O. Box 323, Kakamega</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <span class="text-slate-500 text-sm">© 2025 Titus Simiyu. All rights reserved.</span>
+                <div class="flex gap-6">
+                    <a href="https://www.linkedin.com/in/tito-santana-codestar-a29758280/" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                    <a href="https://github.com/codestatr/titus-simiyu" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                    <a href="#" class="text-slate-400 hover:text-white transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PRINTABLE CV SECTION (Hidden from Web View) -->
+    <div id="resume-print-area">
+        <div style="max-width: 800px; margin: 0 auto; font-family: 'Inter', sans-serif;">
+            <!-- Header -->
+            <div style="text-align: center; border-bottom: 2px solid #333; padding-bottom: 20px; margin-bottom: 20px;">
+                <h1 style="font-size: 32px; font-weight: bold; margin: 0; text-transform: uppercase;">TITUS SIMIYU</h1>
+                <p style="margin: 5px 0 0; font-size: 16px; font-weight: 600;">ICT TRAINER & PROFESSIONAL</p>
+                <p style="margin: 10px 0 0; font-size: 14px;">
+                    P.O. Box 323, Kakamega | 0710635688 | titusgnabrysimiyu@gmail.com
+                </p>
+            </div>
+
+            <!-- Profile -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Profile Summary</h2>
+                <p style="font-size: 14px; line-height: 1.6; margin: 0;">
+                    A highly dedicated Information Technology professional with one year of proven tutoring experience, skilled in translating complex IT concepts into practical, hands-on lessons. Adept at curriculum development, system administration, and modern programming languages, with a strong focus on technical support and fostering student practical competency, essential for a National Polytechnic environment.
+                </p>
+            </div>
+
+            <!-- Core Competencies -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Core Competencies</h2>
+                <ul style="font-size: 14px; line-height: 1.6; margin: 0; padding-left: 20px;">
+                    <li><strong>Instructional & Pedagogical Skills:</strong> Proven ability to tutor, design, and deliver practical lab sessions. Skilled in simplifying complex concepts for effective knowledge transfer and student assessment.</li>
+                    <li><strong>Artificial Intelligence (AI) Training & Development:</strong> Seasoned trainer in AI/ML fundamentals, model development lifecycle, and application of data science concepts.</li>
+                    <li><strong>Programming Languages:</strong> Proficient in C, C++, Java, JavaScript, PHP, Kotlin, and Flutter. Strong emphasis on OOP and SDLC.</li>
+                    <li><strong>Modern Web & Full-Stack Frameworks:</strong> Expertise in Next.js, core web technologies (HTML, CSS, PHP), and mobile platforms (Flutter, Java/Kotlin). Experience with Location-Based Services (LBS).</li>
+                    <li><strong>System Administration & Networking:</strong> Experience in managing operational systems, troubleshooting (Windows/Linux), and applying Active Directory (AD) concepts.</li>
+                    <li><strong>Database Management & Security:</strong> Competent in SQL for database design, management, and integrity (MySQL, PostgreSQL), including Role-Based Access Control (RBAC).</li>
+                </ul>
+            </div>
+
+            <!-- Relevant Technical Experience & Projects -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Relevant Technical Projects</h2>
+                <div style="margin-bottom: 15px;">
+                    <strong style="font-size: 14px;">Fleet Management Application</strong>
+                    <ul style="font-size: 14px; margin: 5px 0; padding-left: 20px;">
+                        <li>Designed and built a fully functional system integrating real-time geolocation services (using LBS APIs) for asset tracking and monitoring.</li>
+                        <li>Developed a centralized system dashboard for logistical management, demonstrating proficiency in scalable system architecture.</li>
+                    </ul>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong style="font-size: 14px;">School Management System Implementation</strong>
+                    <ul style="font-size: 14px; margin: 5px 0; padding-left: 20px;">
+                        <li>Designed and implemented a Role-Based Access Control (RBAC) system using PHP and SQL.</li>
+                        <li>Created distinct user profiles (Administrators, Teachers, Students) to strictly enforce the Principle of Least Privilege (PoLP).</li>
+                    </ul>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <strong style="font-size: 14px;">Restaurant and Accommodation Website</strong>
+                    <ul style="font-size: 14px; margin: 5px 0; padding-left: 20px;">
+                        <li>Managed User Authentication and secure session handling for customer accounts.</li>
+                        <li>Implemented input sanitization and secure coding practices to mitigate common web security vulnerabilities (e.g., SQL Injection).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Work Experience -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Work Experience</h2>
+                
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="font-size: 14px;">Computer Studies Tutor</strong>
+                        <span style="font-size: 14px;">August 2024 - October 2025 (1 Year)</span>
+                    </div>
+                    <p style="font-size: 14px; margin: 5px 0;">Dr. David Lewis Heritage School</p>
+                    <ul style="font-size: 14px; margin: 5px 0; padding-left: 20px;">
+                        <li>Provided direct technical support and training to students and staff on operating systems and software usage.</li>
+                        <li>Managed classroom computer systems, performing basic troubleshooting and ensuring compliance with system usage policies.</li>
+                        <li>Developed and documented clear, easy-to-follow computer usage guidelines for students.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Education</h2>
+                
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="font-size: 14px;">Bachelor of Science in Information Technology (Part-time)</strong>
+                        <span style="font-size: 14px;">2024 - Present</span>
+                    </div>
+                    <p style="font-size: 14px; margin: 0;">KCA University</p>
+                </div>
+
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="font-size: 14px;">Diploma in Information Technology</strong>
+                        <span style="font-size: 14px;">2021 - 2024</span>
+                    </div>
+                    <p style="font-size: 14px; margin: 0;">Murang'a University of Technology</p>
+                </div>
+                
+                <div style="margin-bottom: 10px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="font-size: 14px;">Kenya Certificate of Secondary Education (KCSE) - Achieved a B-</strong>
+                        <span style="font-size: 14px;">2017 - 2021</span>
+                    </div>
+                    <p style="font-size: 14px; margin: 0;">Dr. David Lewis Heritage School</p>
+                </div>
+            </div>
+
+            <!-- Objective -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">Objective</h2>
+                <p style="font-size: 14px; line-height: 1.6; margin: 0;">
+                    To leverage advanced technical proficiency in AI/ML, Next.js, and Geolocation Systems within an ICT Trainer role to actively improve and elevate the ICT field by mentoring the next generation of technicians. Focused on driving innovation in curriculum delivery and developing advanced, practical ICT tools and procedures that enhance technical efficiency and security within the institution and the wider community.
+                </p>
+            </div>
+            
+            <!-- References -->
+            <div style="margin-bottom: 25px;">
+                <h2 style="font-size: 18px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 5px; margin-bottom: 10px; text-transform: uppercase;">References</h2>
+                <p style="font-size: 14px; line-height: 1.6; margin: 0;">
+                    References available upon request.
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script type="module">
+        // Since we are no longer using the database, we only need to initialize Lucide icons
+        // and hide the loading overlay after the content is ready.
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide icons
+            lucide.createIcons();
+            
+            // Hide loading overlay since no asynchronous data fetching is happening
+            document.getElementById('loading-overlay').classList.add('hidden');
+        });
+        
+    </script>
+</body>
+</html>
